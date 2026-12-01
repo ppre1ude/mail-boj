@@ -1,18 +1,23 @@
 #include <iostream>
+#include <string>
+#include <vector>
+
 using namespace std;
 
 int main() {
-
 	int n, x;
 	cin >> n >> x;
-	int a;
 
-	int arr[10000];
+	vector<int> arr(n);
 	for (int i = 0; i < n; i++) {
-		cin >> a;
-		arr[i] = a;
+		cin >> arr[i];
+	}
+
+	for (int i = 0; i < n; i++) {
 		if (arr[i] < x) {
-			cout << a << " ";
+			cout << arr[i] << " ";
 		}
 	}
+
+	return 0;
 }
