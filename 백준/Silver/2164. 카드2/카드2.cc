@@ -1,9 +1,29 @@
 #include <iostream>
-#include <queue>
 using namespace std;
 
-int n;
-queue<int> q;
+const int MX = 2000005;
+int dat[MX];
+int head = 0, tail = 0;
+
+void push(int x) {
+    dat[tail++] = x;
+}
+
+void pop() {
+    head++;
+}
+
+int size() {
+    return tail - head;
+}
+
+int front() {
+    return dat[head];
+}
+
+int back() {
+    return dat[tail - 1];
+}
 
 int main() {
     ios::sync_with_stdio(false);
@@ -13,18 +33,18 @@ int main() {
     cin >> n;
 
     for (int i = 1; i <= n; i++) {
-        q.push(i);
-    }
+        push(i);
+	}
 
-    while (q.size() != 1) {
-        q.pop();
+    while (size() != 1) {
+        pop();
 
-        int tmp = q.front();
-        q.push(tmp);
-        q.pop();
-
-    }
-
-	cout << q.front();
+		int tmp = front();
+        push(tmp);
+        pop();
+        
+	}
+    
+    cout << front();
     return 0;
 }
